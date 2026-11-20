@@ -1,0 +1,30 @@
+== 1. build the tools from tools/
+   CaDiCaL 3.0.1, dsr-trim and lsr-check built in work/bin
+== 2. build the formulas and the symmetry-breaking proof
+G449: 449 vertices, 2198 edges, 483 triangles; proper 5-coloring checked; center has 7 pairwise non-adjacent neighbors forming one rotation orbit
+DSR proof: 13525 lines (7729 clauses kept, 2134 blocked patterns); admitted patterns 53; forbidden fillings c2-c6: [2, 4, 4, 3, 4]
+== 3. generate the end-to-end LSR proof and check it with lsr-check (streamed, not stored)
+   [1/3] symmetry-breaking proof (dsr-trim, DSR -> LSR)
+   [2/3] the six cases (CaDiCaL LRAT, weakened by the negated cube)
+   case1: UNSATISFIABLE, 322711 conflicts, 14.89 s solver time, 15.2 s wall
+   case2: UNSATISFIABLE, 27961976 conflicts, 3505.29 s solver time, 3519.2 s wall
+   case3: UNSATISFIABLE, 19696966 conflicts, 2316.13 s solver time, 2342.1 s wall
+   case4: UNSATISFIABLE, 8051763 conflicts, 783.52 s solver time, 802.7 s wall
+   case5: UNSATISFIABLE, 8932088 conflicts, 873.79 s solver time, 898.4 s wall
+   case6: UNSATISFIABLE, 8340369 conflicts, 771.97 s solver time, 795.9 s wall
+   [3/3] coverage: the six cubes cover every coloring that survives symmetry breaking
+   coverage: UNSATISFIABLE, 11521 conflicts, 0.42 s solver time, 9.7 s wall
+   lsr-check: c Proof checking (and parsing) took 8398.213 secs
+   lsr-check: s VERIFIED UNSAT
+== summary
+formula   solver         conflicts  solver_time_s  wall_s
+case1     UNSATISFIABLE  322711     14.89          15.2
+case2     UNSATISFIABLE  27961976   3505.29        3519.2
+case3     UNSATISFIABLE  19696966   2316.13        2342.1
+case4     UNSATISFIABLE  8051763    783.52         802.7
+case5     UNSATISFIABLE  8932088    873.79         898.4
+case6     UNSATISFIABLE  8340369    771.97         795.9
+coverage  UNSATISFIABLE  11521      0.42           9.7
+cases: 73305873 conflicts, 8265.6 s solver time in total
+total wall-clock time of step 3: 8398 s
+G449 is not 4-colorable: lsr-check verified a single LSR proof that work/base.cnf is unsatisfiable.
